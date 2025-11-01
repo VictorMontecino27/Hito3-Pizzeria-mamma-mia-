@@ -3,14 +3,23 @@ import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
 
+import Register from './components/Register';
+import Login from './components/Login';
+
 function App() {
   return (
-    <>
-      {/* Requerimiento 1: App.jsx muestra Navbar, Home y Footer */}
+
+    <div className="d-flex flex-column min-vh-100">
       <Navbar />
-      <Home />
+
+      <main className="flex-grow-1">
+
+        <Login />
+
+      </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
 

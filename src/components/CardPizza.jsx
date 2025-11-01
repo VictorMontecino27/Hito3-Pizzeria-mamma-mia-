@@ -14,7 +14,6 @@ const CardPizza = ({ name, price, ingredients, img }) => {
         <hr />
         <p className="card-text"><b>Ingredientes:</b></p>
         <ul>
-          {}
           {ingredients.map((ingredient, index) => (
             <li key={index} className="text-capitalize">
               🍕 {ingredient}
