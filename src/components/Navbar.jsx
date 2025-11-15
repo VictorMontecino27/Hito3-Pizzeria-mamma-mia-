@@ -1,18 +1,17 @@
 import React from 'react';
-// ¡Ya no importamos 'Link'!
 
-const Navbar = () => {
-  const total = 25000;
+// 1. Recibe 'total' y 'formatearPrecio' como props
+const Navbar = ({ total, formatearPrecio }) => {
+  
+  // 2. BORRA el total fijo de aquí
+  // const total = 25000; // BORRADO
+  // const formatearPrecio = ... // BORRADO
+
   const token = false;
-
-  const formatPrice = (value) => {
-    return value.toLocaleString('es-CL');
-  };
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark p-3 sticky-top">
       <div className="container">
-        {/* Cambiado de <Link> a <a> (o botón si prefieres) */}
         <a className="navbar-brand" href="#">
           🍕 Pizzería Mamma Mia!
         </a>
@@ -20,31 +19,39 @@ const Navbar = () => {
           <ul className="navbar-nav flex-row">
             
             <li className="nav-item">
-              {/* Cambiado de <Link> a <button> */}
               <button className="btn btn-outline-light mx-1 d-flex align-items-center">
                 <i className="bi bi-house-door me-2"></i>
-                <span>Home</span>
+                <span>Inicio</span>
               </button>
             </li>
 
             {token ? (
               <>
-                {/* ... (estos ya eran botones) ... */}
+                <li className="nav-item">
+                  <button className="btn btn-outline-light mx-1 d-flex align-items-center">
+                    <i className="bi bi-person-circle me-2"></i>
+                    <span>Perfil</span>
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button className="btn btn-outline-light mx-1 d-flex align-items-center">
+                    <i className="bi bi-box-arrow-right me-2"></i>
+                    <span>Cerrar Sesión</span>
+                  </button>
+                </li>
               </>
             ) : (
               <>
                 <li className="nav-item">
-                  {/* Cambiado de <Link> a <button> */}
                   <button className="btn btn-outline-light mx-1 d-flex align-items-center">
                     <i className="bi bi-box-arrow-in-right me-2"></i>
-                    <span>Login</span>
+                    <span>Iniciar Sesión</span>
                   </button>
                 </li>
                 <li className="nav-item">
-                  {/* Cambiado de <Link> a <button> */}
                   <button className="btn btn-outline-light mx-1 d-flex align-items-center">
                     <i className="bi bi-person-plus me-2"></i>
-                    <span>Register</span>
+                    <span>Registrarse</span>
                   </button>
                 </li>
               </>
@@ -53,7 +60,8 @@ const Navbar = () => {
             <li className="nav-item">
               <button className="btn btn-success mx-1 d-flex align-items-center">
                 <i className="bi bi-cart me-2"></i>
-                <span>Total: ${formatPrice(total)}</span>
+                {/* 3. Usa el total y el formateador de las props */}
+                <span>Total: ${formatearPrecio(total)}</span>
               </button>
             </li>
 

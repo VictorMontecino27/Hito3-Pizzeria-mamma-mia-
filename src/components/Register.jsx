@@ -1,39 +1,39 @@
 import React, { useState } from 'react';
 
-// 1. Usamos useState para "recordar" lo que el usuario escribe
 const Register = () => {
+  // 1. Usamos useState para "recordar" lo que el usuario escribe
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [confirmarPassword, setConfirmarPassword] = useState(''); // Variable traducida
 
   // 2. Esta función se ejecuta cuando se envía (submit) el formulario
   const handleSubmit = (e) => {
     // e.preventDefault() evita que la página se recargue
     e.preventDefault();
 
-    // 3. VALIDACIONES [cite: 182]
-    // Validación 1: Campos obligatorios [cite: 185]
-    if (!email || !password || !confirmPassword) {
+    // 3. VALIDACIONES
+    // Validación 1: Campos obligatorios
+    if (!email || !password || !confirmarPassword) {
       alert('Todos los campos son obligatorios');
       return;
     }
-    // Validación 2: Password de al menos 6 caracteres [cite: 186]
+    // Validación 2: Password de al menos 6 caracteres
     if (password.length < 6) {
-      alert('El password debe tener al menos 6 caracteres');
+      alert('La contraseña debe tener al menos 6 caracteres');
       return;
     }
-    // Validación 3: Passwords deben ser iguales [cite: 187]
-    if (password !== confirmPassword) {
+    // Validación 3: Passwords deben ser iguales
+    if (password !== confirmarPassword) {
       alert('Las contraseñas no coinciden');
       return;
     }
 
-    // 4. Mensaje de éxito si todo está bien [cite: 181]
+    // 4. Mensaje de éxito si todo está bien
     alert('¡Registro exitoso!');
-    // Aquí se limpiaría el formulario o se redirigiría al usuario
+    // Limpiamos el formulario
     setEmail('');
     setPassword('');
-    setConfirmPassword('');
+    setConfirmarPassword('');
   };
 
   return (
@@ -67,8 +67,8 @@ const Register = () => {
             type="password"
             className="form-control"
             placeholder="Repite tu contraseña"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
+            value={confirmarPassword} // Variable traducida
+            onChange={(e) => setConfirmarPassword(e.target.value)} // Variable traducida
           />
         </div>
         <button type="submit" className="btn btn-primary w-100">

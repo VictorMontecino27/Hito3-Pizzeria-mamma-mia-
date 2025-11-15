@@ -7,23 +7,27 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    // VALIDACIONES
+    // Validación 1: Campos obligatorios
     if (!email || !password) {
       alert('Todos los campos son obligatorios');
       return;
     }
+    // Validación 2: Password de al menos 6 caracteres
     if (password.length < 6) {
-      alert('El password debe tener al menos 6 caracteres');
+      alert('La contraseña debe tener al menos 6 caracteres');
       return;
     }
 
-    alert('¡Autenticación exitosa!');
+    // Mensaje de éxito
+    alert('¡Inicio de sesión exitoso!');
     setEmail('');
     setPassword('');
   };
 
   return (
     <div className="container mt-5" style={{ maxWidth: '500px' }}>
-      <h2 className="text-center mb-4">Login</h2>
+      <h2 className="text-center mb-4">Iniciar Sesión</h2>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Email</label>
